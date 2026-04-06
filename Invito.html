@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invito Speciale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0c0c0c;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #video-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: 500px;
+            aspect-ratio: 9/16;
+            background: #000;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            pointer-events: none;
+            padding: 2rem;
+            text-align: center;
+            z-index: 20;
+        }
+
+        #overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1.2rem;
+            margin: 0.6rem 0;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-location {
+            background-color: #ffffff;
+            color: #1a1a1a;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        #play-hint, #status-msg {
+            position: absolute;
+            z-index: 30;
+            color: white;
+            background: rgba(0,0,0,0.8);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        #play-hint {
+            animation: pulse 2s infinite;
+        }
+
+        #status-msg {
+            display: none;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="video-container">
+        <!-- Sorgente video da Dropbox ottimizzata per riproduzione diretta -->
+        <video id="inviteVideo" playsinline preload="auto">
+            <source src="https://www.dropbox.com/scl/fi/vllf0jp1ctgrxuimrik97/VID-20260406-WA0001.mp4?rlkey=joibhoda2yezr3t7d9864zpg8&raw=1" type="video/mp4">
+            Il tuo browser non supporta il video.
+        </video>
+
+        <!-- Pulsante Play -->
+        <div id="play-hint" onclick="startVideo()">Tocca per l'invito</div>
+
+        <!-- Messaggio di stato durante il caricamento -->
+        <div id="status-msg">Caricamento...</div>
+
+        <!-- Schermata finale interattiva -->
+        <div id="overlay">
+            <h2>Sarai dei nostri?</h2>
+            
+            <a href="https://wa.me/393771989944?text=Ciao!%20Confermo%20che%20parteciperò%20all'evento." class="btn btn-whatsapp" target="_blank">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.402.831 2.948 1.27 4.531 1.271 5.03 0 9.124-4.094 9.125-9.125.002-2.438-.947-4.729-2.673-6.456-1.725-1.726-4.016-2.677-6.453-2.677-5.03 0-9.123 4.094-9.124 9.125-.001 1.705.469 3.376 1.361 4.847l-.991 3.616 3.724-.976zm10.162-6.882c-.272-.136-1.608-.794-1.857-.885-.249-.09-.431-.136-.612.136-.182.272-.703.885-.861 1.066-.158.182-.317.204-.589.068-.272-.136-1.147-.423-2.185-1.348-.807-.72-1.352-1.609-1.51-1.882-.158-.272-.017-.419.119-.553.122-.121.272-.318.408-.477.136-.159.182-.272.272-.454.091-.181.045-.34-.023-.477-.068-.136-.612-1.475-.838-2.02-.221-.53-.446-.458-.612-.466-.158-.007-.34-.009-.522-.009-.181 0-.476.068-.725.34-.249.272-.952.931-.952 2.27s.975 2.633 1.111 2.815c.136.182 1.92 2.931 4.65 4.114.649.282 1.155.449 1.55.576.652.207 1.245.178 1.713.108.522-.078 1.608-.658 1.835-1.293.227-.635.227-1.18.159-1.293-.069-.113-.249-.181-.522-.317z"/></svg>
+                Conferma Partecipazione
+            </a>
+
+            <a href="https://maps.app.goo.gl/JWyrwy1xCVBuYihz8" class="btn btn-location" target="_blank">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Posizione Evento
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('inviteVideo');
+        const overlay = document.getElementById('overlay');
+        const playHint = document.getElementById('play-hint');
+        const statusMsg = document.getElementById('status-msg');
+
+        let timeoutTriggered = false;
+
+        function showButtons() {
+            if (timeoutTriggered) return;
+            timeoutTriggered = true;
+            statusMsg.style.display = 'none';
+            playHint.style.display = 'none';
+            overlay.classList.add('visible');
+        }
+
+        function startVideo() {
+            playHint.style.display = 'none';
+            statusMsg.style.display = 'block';
+
+            // Sicurezza: se il video non parte entro 5 secondi, mostra i bottoni
+            const safetyTimeout = setTimeout(() => {
+                console.warn("Il caricamento del video ha richiesto troppo tempo. Mostro i pulsanti.");
+                showButtons();
+            }, 5000);
+
+            video.play().then(() => {
+                clearTimeout(safetyTimeout);
+                statusMsg.style.display = 'none';
+            }).catch(error => {
+                console.error("Autoplay fallito:", error);
+                clearTimeout(safetyTimeout);
+                showButtons();
+            });
+        }
+
+        video.onended = function() {
+            showButtons();
+        };
+
+        // Gestione errori video
+        video.onerror = function() {
+            console.error("Errore sorgente video.");
+            showButtons();
+        };
+    </script>
+</body>
+</html>
